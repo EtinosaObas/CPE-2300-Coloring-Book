@@ -1,3 +1,5 @@
+.equ CLEAR, 0x2100100C
+
 .data
 # colors[11]
 colors:
@@ -47,14 +49,12 @@ palette_loop:
 palette_end:
     ret                      # return (pauses execution)
 
-# clear_screen(int color) --> fills framebuffer with specified color
-# for (i = 0; i < WIDTH*HEIGHT; i++)
-# a0 = color 
+# clear_screen()
+# a0 = color
 clear_screen:
-    li t0, 0                 # i = 0
-    li t1, 27648             # total number of pixels; WIDTH * HEIGHT = 192 * 144
-    li t2, 0x20000000        # address of current framebuffer pixel 
-    			     #(0x20000000 is the starting address of MustyV framebuffer)
+    li t0, CLEAR      # load address of CLEAR register
+    sw a0, 0(t0)      # write color in a0 to CLEAR register
+    ret               # return
 
 clear_screen_loop:
     bge t0, t1, clear_screen_end	# if (i >= WIDTH*HEIGHT) exit
