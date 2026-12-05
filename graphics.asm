@@ -8,7 +8,7 @@ colors:
 
 # digits[10][5]
 # elements are stored consecutively in memory so an offset can be used to 
-# access each element in the fucntion draw_digit()
+# access each element in the function draw_digit()
 # each number represents one row of 3 pixes (each digit is made up of 5 rows of 3 pixels)
 digits:
     .byte 7,5,5,5,7      # draw digit 0
@@ -55,16 +55,6 @@ clear_screen:
     li t0, CLEAR      # load address of CLEAR register
     sw a0, 0(t0)      # write color in a0 to CLEAR register
     ret               # return
-
-clear_screen_loop:
-    bge t0, t1, clear_screen_end	# if (i >= WIDTH*HEIGHT) exit
-    sb a0, 0(t2)             		# store color in the address contained in t2 
-    addi t2, t2, 1           		# advance one byte to next pixel
-    addi t0, t0, 1           		# i++
-    j clear_screen_loop   		# repeat loop
-
-clear_screen_end:
-    ret                      # return (pause execution)
 
 # draw_digit(int digit, int x, int y, int color)
 # a0 = digit, a1 = x, a2 = y, a3 = color
@@ -199,7 +189,7 @@ menu_border:
     li a2, 1                 # outline color
     jal ra, set_pixel        # set_pixel(x+37,y+i,1)
 
-# incerment loop counter    
+# increment loop counter    
     addi s3, s3, 1           # i++
     j menu_border  	     # repeat border loop
 
@@ -224,7 +214,7 @@ menu_end:
 
 # present() --> display updated framebuffer
 # REG32(PRESENT_ADDR) = 1;
- present:
+present:
     li t0, 0x21001008        # address of PRESENT register
     li t1, 1                 
     sw t1, 0(t0)             # REG32(PRESENT_ADDR) = 1
