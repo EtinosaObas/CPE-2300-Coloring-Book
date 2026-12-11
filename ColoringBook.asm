@@ -6,6 +6,7 @@
 .equ HEIGHT,  144
 
 .data
+.align 2
 
 in_menu:
     .word 1
@@ -401,12 +402,15 @@ flowersketch_runs:               # count, colour, count, colour, ...
     .byte 144,0, 48,1, 144,0, 48,1, 144,0, 48,1, 144,0, 48,1
     .byte 144,0, 48,1, 144,0, 24,1
 
+.align 2
 balloon_palette:            # colour 0..3 -> palette 16..19
     .word 0xFFFFFF
     .word 0xFEFEFE
     .word 0x6D6C6C
     .word 0xB9B8B8
+
 balloon_nruns:  .word 1785
+
 balloon_runs:               # count, colour, count, colour, ...
     .byte 52,0, 37,1, 2,3, 4,2, 1,0, 4,2, 2,3, 37,1
     .byte 105,0, 33,1, 2,3, 1,2, 1,0, 2,2, 1,3, 2,1
@@ -633,13 +637,15 @@ balloon_runs:               # count, colour, count, colour, ...
     .byte 34,1, 105,0, 35,1, 1,3, 2,2, 11,3, 3,2, 35,1
     .byte 53,0
 
-
+.align 2
 fish_palette:            # colour 0..3 -> palette 16..19
     .word 0xFEFEFE
     .word 0x080808
     .word 0xAFAFAF
     .word 0x585858
+
 fish_nruns:  .word 3366
+
 fish_runs:               # count, colour, count, colour, ...
     .byte 2,1, 187,0, 5,1, 187,0, 5,1, 187,0, 5,1, 187,0
     .byte 5,1, 187,0, 5,1, 187,0, 5,1, 187,0, 5,1, 187,0
@@ -1063,13 +1069,15 @@ fish_runs:               # count, colour, count, colour, ...
     .byte 187,0, 5,1, 187,0, 5,1, 187,0, 5,1, 187,0, 5,1
     .byte 187,0, 5,1, 187,0, 5,1, 187,0, 3,1
 
-
+.align 2
 dino_palette:            # colour 0..3 -> palette 16..19
     .word 0x000000
     .word 0xF5F5F5
     .word 0x727272
     .word 0xB8B8B8
+
 dino_nruns:  .word 1859
+
 dino_runs:               # count, colour, count, colour, ...
     .byte 47,0, 98,1, 94,0, 98,1, 94,0, 51,1, 1,3, 1,2
     .byte 45,1, 94,0, 49,1, 2,2, 2,3, 1,2, 44,1, 94,0
@@ -1305,12 +1313,15 @@ dino_runs:               # count, colour, count, colour, ...
     .byte 2,3, 65,1, 94,0, 98,1, 94,0, 98,1, 94,0, 98,1
     .byte 94,0, 98,1, 47,0
 
+.align 2
 house_palette:            # colour 0..3 -> palette 16..19
     .word 0xFEFEFE
     .word 0x030303
     .word 0xA9A9A9
     .word 0x4C4C4C
+
 house_nruns:  .word 3719
+
 house_runs:               # count, colour, count, colour, ...
     .byte 19,1, 153,0, 39,1, 153,0, 39,1, 153,0, 39,1, 153,0
     .byte 39,1, 153,0, 39,1, 153,0, 39,1, 153,0, 39,1, 153,0
@@ -1778,12 +1789,15 @@ house_runs:               # count, colour, count, colour, ...
     .byte 6,0, 39,1, 5,0, 2,3, 67,0, 1,2, 1,1, 27,0
     .byte 1,1, 1,3, 40,0, 1,2, 1,1, 6,0, 20,1
 
-    turtle_palette:            # colour 0..3 -> palette 16..19
+.align 2
+turtle_palette:            # colour 0..3 -> palette 16..19
     .word 0xFCFCFC
     .word 0x040404
     .word 0xA7A7A7
     .word 0x4B4B4B
+
 turtle_nruns:  .word 3063
+
 turtle_runs:               # count, colour, count, colour, ...
     .byte 255,1, 255,1, 255,1, 255,1, 255,1, 255,1, 6,1, 255,0
     .byte 255,0, 255,0, 233,0, 4,2, 6,3, 3,2, 176,0, 1,2
