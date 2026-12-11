@@ -13,9 +13,7 @@ current_color:
 .globl handle_key
 .globl handle_mouse
 
-
-.equ WIDTH,               192
-.equ HEIGHT,              144
+#deleted WIDTH and HEIGHT since they are defined in main file
 
 .equ FB_ADDR,             0x20000000
 .equ PAL_ADDR,            0x21000000
@@ -96,9 +94,11 @@ key_menu:
 
     addi sp, sp, -16
     sw ra, 12(sp)
+    sw a1, 8(sp)		#load_template can overwrite a1
 
     jal load_template
-
+	
+    lw a1, 8(sp)		# restore a1
     lw ra, 12(sp)
     addi sp, sp, 16
 
@@ -157,11 +157,11 @@ handle_mouse:
     add t5, t5, t4
 
     # framebuffer pixel
-    lbu t6, 0(t5)
+    # lbu t6, 0(t5)               # outline functionality
 
     # pixel value 1
-    li t0, 1
-    beq t6, t0, mouse_return
+    # li t0, 1			  # outline functionality
+    # beq t6, t0, mouse_return	  # outline functionality
 
     # current color
     sb s0, 0(t5)
@@ -174,7 +174,7 @@ mouse_return:
 
     ret
 
-input_main:
+main:			#renamed label input_main to main
 
     # in_menu = 1
     li t0, 1
@@ -225,5 +225,5 @@ skip_mouse:
     jal present
 
     # Infinite loop
-    j main_loop
+    j input_main_loop
 
