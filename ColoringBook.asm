@@ -2139,17 +2139,7 @@ turtle_runs:               # count, colour, count, colour, ...
     .byte 4,2, 4,3, 4,2, 255,0, 255,0, 255,0, 255,0, 42,0
     .byte 255,1, 255,1, 255,1, 255,1, 255,1, 255,1, 6,1
 
-.text
-
-main:
-    li a0, 5 #if 1, template 1 is loaded
-    call load_template
-
-    li t0, PRESENT
-    sw zero, 0(t0) #displays the framebuffer
-
-    li a7, 10  #exit
-    ecall 
+.text 
 
 #a0 = x
 #a1= y 
