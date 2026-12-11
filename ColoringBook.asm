@@ -7,8 +7,6 @@
 
 .data
 
-.align 2
-
 in_menu:
     .word 1
 
@@ -36,12 +34,15 @@ digits:
     .byte 7,5,7,5,7      # draw digit 8
     .byte 7,5,7,1,7      # draw digit 9
 
+.align 2
 flowersketch_palette:            # colour 0..3 -> palette 16..19
     .word 0xFDFDFD
     .word 0x010101
     .word 0x9D6044
     .word 0xBCBBBA
+
 flowersketch_nruns:  .word 2844
+
 flowersketch_runs:               # count, colour, count, colour, ...
     .byte 24,1, 144,0, 48,1, 144,0, 48,1, 144,0, 48,1, 144,0
     .byte 48,1, 144,0, 48,1, 144,0, 48,1, 144,0, 48,1, 144,0
@@ -2174,8 +2175,6 @@ turtle_runs:               # count, colour, count, colour, ...
 .globl handle_key
 .globl handle_mouse
 
-#deleted WIDTH and HEIGHT since they are defined in main file
-
 .equ FB_ADDR,             0x20000000
 .equ PAL_ADDR,            0x21000000
 .equ PRESENT_ADDR,        0x21001008
@@ -2185,6 +2184,59 @@ turtle_runs:               # count, colour, count, colour, ...
 .equ MOUSE_Y_ADDR,        0x40000034
 .equ MOUSE_BUTTONS_ADDR,  0x40000038
 
+
+main:			#renamed label input_main to main
+
+    # in_menu = 1
+    li t0, 1
+    la t1, in_menu
+    sw t0, 0(t1)
+
+    # current_color = 2
+    li t0, 2
+    la t1, current_color
+    sw t0, 0(t1)
+
+    # init_palette
+    jal init_palette
+
+    # draw_menu
+    jal draw_menu
+
+    # present screen
+    jal present
+
+
+input_main_loop:
+
+    # keyboard queue
+    li t0, KEY_QUEUE_ADDR
+    lw a0, 0(t0)
+
+    la a1, in_menu
+    la a2, current_color
+
+    jal handle_key
+
+    # check menu 
+    la t0, in_menu
+    lw t1, 0(t0)
+
+    bnez t1, skip_mouse
+
+    # current color
+    la t0, current_color
+    lw a0, 0(t0)
+
+    jal handle_mouse
+
+skip_mouse:
+
+    # Present screen
+    jal present
+
+    # Infinite loop
+    j input_main_loop
 
 # handle_key(key, &in_menu, &current_color)
 # a0 = key
@@ -2335,59 +2387,6 @@ mouse_return:
 
     ret
 
-main:			#renamed label input_main to main
-
-    # in_menu = 1
-    li t0, 1
-    la t1, in_menu
-    sw t0, 0(t1)
-
-    # current_color = 2
-    li t0, 2
-    la t1, current_color
-    sw t0, 0(t1)
-
-    # init_palette
-    jal init_palette
-
-    # draw_menu
-    jal draw_menu
-
-    # present screen
-    jal present
-
-
-input_main_loop:
-
-    # keyboard queue
-    li t0, KEY_QUEUE_ADDR
-    lw a0, 0(t0)
-
-    la a1, in_menu
-    la a2, current_color
-
-    jal handle_key
-
-    # check menu 
-    la t0, in_menu
-    lw t1, 0(t0)
-
-    bnez t1, skip_mouse
-
-    # current color
-    la t0, current_color
-    lw a0, 0(t0)
-
-    jal handle_mouse
-
-skip_mouse:
-
-    # Present screen
-    jal present
-
-    # Infinite loop
-    j input_main_loop
-
 #a0 = x
 #a1= y 
 #a2 = color
@@ -2434,9 +2433,6 @@ load_template:
   
    li a0, 0 
    call clear_screen 
-
-   li a0, 0
-   call clear_screen
 
    li t0, 1 
    beq s0, t0, template_1  #if #==1, draw flower
